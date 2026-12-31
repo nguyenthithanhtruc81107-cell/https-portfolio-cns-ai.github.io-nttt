@@ -1,0 +1,982 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>T Truc Portfolio - Nhập môn Công nghệ số &amp; AI</title>
+  <style>
+    :root {
+      --blue-dark: #1e3a8a;
+      --blue-primary: #2563eb;
+      --blue-soft: #eff6ff;
+      --blue-border: #dbeafe;
+      --pink-primary: #f472b6;
+      --pink-soft: #fdf2f8;
+      --pink-border: #fbcfe8;
+      --white: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --shadow-sm: 0 4px 14px rgba(37, 99, 235, 0.08);
+      --shadow-md: 0 10px 28px rgba(30, 58, 138, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at top left, rgba(244, 114, 182, 0.14), transparent 36%),
+        radial-gradient(circle at top right, rgba(37, 99, 235, 0.12), transparent 38%),
+        linear-gradient(180deg, #ffffff 0%, #f8fbff 55%, #fff7fb 100%);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Fixed Header / Menu */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(219, 234, 254, 0.9);
+      box-shadow: 0 4px 20px rgba(30, 58, 138, 0.05);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+      color: var(--blue-dark);
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+    }
+
+    .logo-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--pink-primary));
+      color: var(--white);
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(244, 114, 182, 0.3);
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .nav-links a {
+      display: inline-block;
+      padding: 8px 16px;
+      border-radius: var(--radius-pill);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--blue-dark);
+      transition: all 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      background: var(--pink-soft);
+      color: #be185d;
+    }
+
+    /* Main Layout */
+    main {
+      padding-top: 84px;
+    }
+
+    .section {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 72px 24px;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-border);
+      color: #be185d;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.35rem);
+      color: var(--blue-dark);
+      font-weight: 800;
+      line-height: 1.25;
+    }
+
+    .section-divider {
+      width: 68px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--blue-primary), var(--pink-primary));
+      margin: 14px auto 0;
+    }
+
+    /* SECTION 1: GIỚI THIỆU */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+      align-items: center;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid var(--blue-border);
+      border-radius: 28px;
+      padding: 44px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 220px;
+      height: 220px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.16), transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-label {
+      display: inline-block;
+      padding: 7px 16px;
+      background: var(--blue-soft);
+      border: 1px solid var(--blue-border);
+      color: var(--blue-primary);
+      border-radius: var(--radius-pill);
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      margin-bottom: 16px;
+    }
+
+    .hero-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--blue-dark);
+      margin-bottom: 18px;
+    }
+
+    .hero-greeting {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #be185d;
+      margin-bottom: 10px;
+    }
+
+    .hero-meta {
+      background: linear-gradient(135deg, var(--blue-soft), var(--pink-soft));
+      border-left: 4px solid var(--blue-primary);
+      padding: 14px 18px;
+      border-radius: 12px;
+      margin-bottom: 18px;
+      font-size: 0.96rem;
+      color: var(--text-main);
+    }
+
+    .hero-meta p {
+      margin: 3px 0;
+    }
+
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      margin-bottom: 24px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 22px;
+      border-radius: var(--radius-pill);
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--blue-primary), #3b82f6);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-pink {
+      background: linear-gradient(135deg, var(--pink-primary), #ec4899);
+      color: var(--white);
+      box-shadow: 0 6px 16px rgba(244, 114, 182, 0.28);
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--blue-dark);
+      border-color: var(--blue-border);
+    }
+
+    .btn-outline:hover {
+      background: var(--blue-soft);
+    }
+
+    .avatar-card {
+      background: linear-gradient(180deg, var(--blue-soft) 0%, var(--pink-soft) 100%);
+      border: 2px dashed #bfdbfe;
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .avatar-frame {
+      width: 210px;
+      height: 210px;
+      border-radius: 50%;
+      padding: 6px;
+      background: linear-gradient(135deg, var(--blue-primary), var(--pink-primary));
+      box-shadow: var(--shadow-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: var(--white);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      color: var(--blue-dark);
+    }
+
+    .avatar-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .avatar-caption {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    .avatar-link {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+      text-decoration: underline;
+    }
+
+    /* SECTION 2: SẢN PHẨM & BÀI TẬP (3 CỘT x 2 HÀNG) */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--white);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--blue-primary), var(--pink-primary));
+    }
+
+    .project-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--pink-border);
+    }
+
+    .card-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: var(--pink-soft);
+      color: #be185d;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 0.94rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      border-top: 1px dashed var(--blue-border);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--blue-primary);
+    }
+
+    /* SECTION 4: TỔNG KẾT HÀNH TRÌNH (3 CỘT NGANG) */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .summary-card {
+      background: linear-gradient(180deg, var(--white) 0%, var(--blue-soft) 100%);
+      border: 1px solid var(--blue-border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease;
+    }
+
+    .summary-card:nth-child(2) {
+      background: linear-gradient(180deg, var(--white) 0%, var(--pink-soft) 100%);
+      border-color: var(--pink-border);
+    }
+
+    .summary-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .summary-card h3 {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      margin-bottom: 12px;
+    }
+
+    .summary-card:nth-child(2) h3 {
+      color: #9d174d;
+    }
+
+    .summary-card p {
+      font-size: 0.96rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal / Pop-up */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.52);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-box {
+      width: min(740px, 100%);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--white);
+      border-radius: 24px;
+      border: 1px solid var(--blue-border);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+      padding: 32px;
+      position: relative;
+      animation: modalFade 0.22s ease;
+    }
+
+    @keyframes modalFade {
+      from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--pink-border);
+      background: var(--pink-soft);
+      color: #be185d;
+      font-size: 1.3rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--pink-border);
+    }
+
+    .modal-title {
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--blue-dark);
+      padding-right: 48px;
+      margin-bottom: 18px;
+    }
+
+    .modal-body {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      color: var(--text-main);
+      font-size: 0.96rem;
+    }
+
+    .modal-block {
+      background: var(--blue-soft);
+      border-left: 4px solid var(--blue-primary);
+      padding: 14px 16px;
+      border-radius: 12px;
+    }
+
+    .modal-block.pink {
+      background: var(--pink-soft);
+      border-left-color: var(--pink-primary);
+    }
+
+    .modal-block strong {
+      display: block;
+      color: var(--blue-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-block.pink strong {
+      color: #9d174d;
+    }
+
+    .modal-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      margin-top: 6px;
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      background: linear-gradient(135deg, var(--blue-primary), var(--pink-primary));
+      color: var(--white);
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    footer {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: var(--white);
+      text-align: center;
+      padding: 28px 20px;
+      margin-top: 40px;
+      border-top: 4px solid var(--pink-primary);
+    }
+
+    footer p {
+      font-size: 0.95rem;
+      opacity: 0.96;
+      margin: 4px 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        padding: 30px;
+      }
+
+      .projects-grid,
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nav-container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .section {
+        padding: 56px 16px;
+      }
+
+      .projects-grid,
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-grid {
+        padding: 22px;
+      }
+
+      .modal-box {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Thanh Menu cố định trên cùng -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#gioi-thieu" class="logo">
+        <span class="logo-badge">T</span>
+        <span>T Truc Portfolio</span>
+      </a>
+      <nav aria-label="Menu điều hướng">
+        <ul class="nav-links">
+          <li><a href="#gioi-thieu">Giới thiệu</a></li>
+          <li><a href="#bai-tap">Dự án &amp; Bài tập</a></li>
+          <li><a href="#tong-ket">Tổng kết</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- SECTION 1: GIỚI THIỆU -->
+    <section id="gioi-thieu" class="section">
+      <div class="hero-grid">
+        <div>
+          <span class="hero-label">NHẬP MÔN CÔNG NGHỆ SỐ &amp; AI</span>
+          <h1 class="hero-title">Hành Trình Làm Chủ Công Nghệ Số &amp; Trí Tuệ Nhân Tạo</h1>
+          <p class="hero-greeting">Hello mình là Nguyễn Thị Thanh Trúc</p>
+          <div class="hero-meta">
+            <p><strong>MSSV:</strong>25032515</p>
+            <p><strong>Chuyên ngành:</strong> Thông tin -thư</p>
+            <p>Trường Đại học Khoa học Xã hội và Nhân văn</p>
+          </div>
+          <p class="hero-desc">
+            <strong>Mục tiêu portfolio :</strong> Chiếc Digital Portfolio này được sinh ra nhằm tổng hợp, hệ thống hóa các kiến thức tớ đã học được từ môn "Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo". Đồng thời, đây là một minh chứng thực tế thể hiện năng lực tự học, làm chủ công nghệ, và kỹ năng phối hợp AI hiệu quả phục vụ cho công việc và học tập trong tương lai.
+          </p>
+          <div class="hero-actions">
+            <a href="#gioi-thieu" class="btn btn-primary">Xem giới thiệu</a>
+            <a href="#bai-tap" class="btn btn-pink">dự án bài tập</a>
+            <a href="#tong-ket" class="btn btn-outline">Tổng kết</a>
+          </div>
+        </div>
+
+        <div class="avatar-card">
+          <div class="avatar-frame">
+            <div class="avatar-inner">
+                            <img src="ussh.jpg" alt="ussh" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                    </div>
+        </div>
+    </div>
+</div>
+</section>
+    <!-- SECTION 2: SẢN PHẨM & BÀI TẬP -->
+    <section id="bai-tap" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">SẢN PHẨM &amp; BÀI TẬP</span>
+        <h2 class="section-title">Dự án &amp; Bài tập</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Bài 1 -->
+        <article class="project-card" onclick="openModal('modal-bai-1')">
+          <div>
+            <span class="card-badge">Bài 1</span>
+            <h3 class="card-title">Bài 1: Máy tính và các thiết bị ngoại</h3>
+            <p class="card-summary">Rèn kỹ năng phân loại, đặt tên và sao lưu dữ liệu cá nhân theo cách khoa học hơn.</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+
+        <!-- Bài 2 -->
+        <article class="project-card" onclick="openModal('modal-bai-2')">
+          <div>
+            <span class="card-badge">Bài 2</span>
+            <h3 class="card-title">Bài 2: Khai thác dữ liệu và thông</h3>
+            <p class="card-summary">Kỹ năng tìm kiếm nâng cao, đánh giá độ tin cậy và trích dẫn nguồn học thuật.</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+
+        <!-- Bài 3 -->
+        <article class="project-card" onclick="openModal('modal-bai-3')">
+          <div>
+            <span class="card-badge">Bài 3</span>
+            <h3 class="card-title">Bài 3: Phát triển kỹ năng viết prompt hiệu quả</h3>
+            <p class="card-summary">Huấn luyện ChatGPT theo 3 mức độ (Cơ bản tới Nâng cao)</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+
+        <!-- Bài 4 -->
+        <article class="project-card" onclick="openModal('modal-bai-4')">
+          <div>
+            <span class="card-badge">Bài 4</span>
+            <h3 class="card-title">Bài 4: Giao tiếp và hợp tác trong môi trường số</h3>
+            <p class="card-summary">Ứng dụng nền tảng đám mây để làm việc nhóm và quản lý tiến độ trực tuyến.</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+
+        <!-- Bài 5 -->
+        <article class="project-card" onclick="openModal('modal-bai-5')">
+          <div>
+            <span class="card-badge">Bài 5</span>
+            <h3 class="card-title">Bài 5: Sáng tạo Nội dung số</h3>
+            <p class="card-summary">Thiết kế ấn phẩm truyền thông, infographic và xây dựng website cá nhân bằng AI.</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+
+        <!-- Bài 6 -->
+        <article class="project-card" onclick="openModal('modal-bai-6')">
+          <div>
+            <span class="card-badge">Bài 6</span>
+            <h3 class="card-title">Bài 6: An toàn &amp; Liêm chính học thuật</h3>
+            <p class="card-summary">Bảo mật dữ liệu cá nhân, bản quyền số và sử dụng AI có trách nhiệm.</p>
+          </div>
+          <div class="card-footer">
+            <span>Xem chi tiết</span>
+            <span>&#8594;</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SECTION 4: TỔNG KẾT HÀNH TRÌNH -->
+    <section id="tong-ket" class="section">
+      <div class="section-header">
+        <span class="section-eyebrow">TỔNG KẾT</span>
+        <h2 class="section-title">Tổng kết hành trình</h2>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-card">
+          <h3>Cột 1 - Trải nghiệm cá nhân</h3>
+          <p>Quá trình tự tay lên tưởng nội dung, thiết kế bố cục và dùng AI viết mã nguồn cho trang web giúp mình rèn luyện tư duy giải quyết vấn đề. Từ chỗ bỡ ngỡ với các mã nguồn và cách thức làm bài, tớ đã biết cách tỉnh chỉnh giao diện, màu sắc và cấu trúc sao cho trực quan nhất.</p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Cột 2 - Kiến thức &amp; Công cụ tích lũy</h3>
+          <p>Môn học giúp vận hành trơn tru chuỗi công cụ số: tra cứu tài liệu chuẩn xác qua Google Scholar, tổng hợp tri thức với NotebookLM, dựng hình ảnh trên Canva và đồng hành cùng Gemini để hoàn thiện giao diện web. Nhờ vậy, từ xuất phát điểm chưa rành thiết kế, mình đã tự tay cho ra mắt một sản phẩm mang dấu ấn cá nhân.</p>
+        </div>
+
+        <div class="summary-card">
+          <h3>Cột 3 - Định hướng ứng dụng tương lai</h3>
+          <p>Những kỹ năng số này là nền tảng quan trọng để mình tổ chức dữ liệu nghiên cứu khoa học, tối ưu hóa hiệu suất học tập đại học và ứng dụng AI một cách chủ động, sáng tạo, tuân thủ đạo đức học thuật trong công việc sau này.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>Bản quyền: 25032515. Portfolio</p>
+    <p>Nhập môn Công nghệ số &amp; ứng dụng trí tuệ nhân tạo</p>
+  </footer>
+
+  <!-- POP-UP MODALS -->
+  <!-- Modal Bài 1 -->
+  <div id="modal-bai-1" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-1')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-1')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 1: Máy tính và các thiết bị ngoại</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Mục tiêu :</strong>
+          Khi bắt đầu bước vào giảng đường đại học, tớ nhận ra mình phải tiếp xúc với hàng trăm tài liệu mỗi kỳ. Mục tiêu của bài tập này là giúp tớ làm chủ các thao tác quản lý dữ liệu trên máy tính, sắp xếp tệp tin khoa học để không bao giờ rơi vào cảnh 'lục tìm vô vọng'. Tớ đã thực hiện tuần tự và chính xác tất cả 12 bước thực hành hệ thống.
+        </div>
+        <div class="modal-block pink">
+          <strong>Quá trình thực hành :</strong>
+          B1: Mở Explorer &rarr; B2: Vào ổ đĩa &rarr; B3: Tạo thư mục &rarr; B4: Vào thư mục &rarr; B5: Tạo File &rarr; B6: Đổi tên File &rarr; B7: Tạo thư mục con &rarr; B8: Copy File &rarr; B9: Di chuyển File &rarr; B10: Xóa File gốc &rarr; B11: Xóa vĩnh viễn &rarr; B12: Khôi phục
+        </div>
+        <div class="modal-block">
+          <strong>Bài học rút ra:</strong>
+          Qua bài thực hành, em đã nắm được các thao tác cơ bản trong quản lý tệp tin và thư mục trên máy tính như: tạo thư mục, tạo tệp tin, đổi tên, sao chép, di chuyển, xóa và khôi phục tệp tin. Em hiểu được cách sử dụng File Explorer để sắp xếp dữ liệu một cách khoa học, hợp lý và dễ tìm kiếm.
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/15x8_PT00HODSMaMg-GMhnuWGvoyiPC33XwRJSvCn7T4/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bài 2 -->
+  <div id="modal-bai-2" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-2')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-2')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 2: Khai thác dữ liệu và thông</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Chủ đề :</strong>
+          Nghiên cứu giải pháp áp dụng công nghệ thông tin nhằm nâng cao hiệu quả tìm kiếm tài liệu của sinh viên.
+        </div>
+        <div class="modal-block pink">
+          <strong>Quá trình thực hiện :</strong>
+          Thực hành tìm kiếm trên Google, tra cứu tài liệu khoa học qua Google Scholar về chủ đề “Nghiên cứu giải pháp áp dụng công nghệ thông tin để chọn lọc và chấm điểm độ tin cậy của 10 tài liệu khoa học theo chuẩn Harvard, tiến hành khảo sát và chấm điểm độ tin cậy nguồn tin theo thang đo CRAAP.
+        </div>
+        <div class="modal-block">
+          <strong>Bài học rút ra :</strong>
+          Giúp tìm kiếm các nguồn tài liệu chính thống theo đề tài.
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/15ZVtvWZwHBP01rG8ifr3qiR7zMIg9n9inDiz5IqslcU/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bài 3 -->
+  <div id="modal-bai-3" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-3')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-3')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 3: Phát triển kỹ năng viết prompt hiệu quả</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Mục tiêu :</strong>
+          Thử nghiệm song song 3 cấp độ Prompt (Cơ bản, Cải tiến, Nâng cao). Rút ra 6 nguyên tắc viết prompt vàng giúp AI điều chỉnh văn phong phù hợp (Cung cấp vai trò chuyên gia, chia nhiệm vụ thành từng bước, xác định đối tượng người đọc và đưa ví dụ mẫu Few-shot)
+        </div>
+        <div class="modal-block pink">
+          <strong>Quá trình thực hiện :</strong>
+          Tác vụ 1: Tóm tắt tài liệu học thuật<br />
+          Tác vụ 2: Giải thích một khái niệm phức tạp<br />
+          Tác vụ 3: Tạo bộ câu hỏi ôn tập cho một chủ đề
+        </div>
+        <div class="modal-block">
+          <strong>Bài học rút ra:</strong>
+          Qua quá trình sử dụng Prompt trên ba tác vụ học tập, có thể nhận thấy kỹ năng viết Prompt đóng vai trò quan trọng trong việc khai thác hiệu quả các mô hình ngôn ngữ lớn. Prompt cơ bản phù hợp với những yêu cầu đơn giản, trong khi Prompt cải tiến và nâng cao giúp định hướng AI tạo ra kết quả có cấu trúc, đầy đủ và sát với mục tiêu hơn.
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/1XZYD0kzePhG26DODyQR4MMobxgIoA4Ywa7RTr8iDewA/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bài 4 -->
+  <div id="modal-bai-4" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-4')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-4')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 4: Giao tiếp và hợp tác trong môi trường số</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Mục tiêu:</strong>
+          Thành thạo các công cụ hợp tác trực tuyến để quản lý dự án nhóm hiệu quả thông qua việc tạo video về các ứng dụng của AI trong giáo dục.
+        </div>
+        <div class="modal-block pink">
+          <strong>Quá trình thực hiện :</strong>
+          Để thực hiện nghiên cứu nhóm đạt năng suất cao nhất, tớ và các thành viên đã cùng thiết lập một không gian làm việc trực tuyến đồng bộ. Mục tiêu của tớ và cả nhóm là quản lý tiến độ, tổ chức lưu trữ khoa học bằng Trello, Google Docs, Drive và Discord.
+        </div>
+        <div class="modal-block">
+          <strong>Kết quả :</strong>
+          Thông qua quá trình thực hiện dự án,nhóm của chúng tôi đã hoàn thành đúng hạn bài tập được giao phó trong một tuần, qua đó tôi có cơ hội vận dụng các công cụ hợp tác trực tuyến vào hoạt động học tập và làm việc nhóm.
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/1Yu_yVaQMwmlxgo32nTbcLh7rnklsk1F0FTWpr9uZ20U/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bài 5 -->
+  <div id="modal-bai-5" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-5')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-5')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 5: Sáng tạo Nội dung số</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Mục tiêu :</strong>
+          Ứng dụng các mô hình ngôn ngữ lớn và mô hình chuyển văn bản thành hình ảnh để thiết kế Infographic chủ đề 'Lợi ích và rủi ro của AI'. Mục tiêu của bài tập là tận dụng tối đa thế mạnh của ChatGPT, DALL-E, và Canva AI, đồng thời khẳng định vai trò quyết định của tư duy con người.
+        </div>
+        <div class="modal-block pink">
+          <strong>Quá trình thực hiện:</strong>
+          Kết hợp Canva và công cụ AI tạo sinh để thiết kế sản phẩm trực quan<br />
+          B1: chat gpt soạn thảo<br />
+          B2: DALL-E hỗ trợ tạo hình ảnh<br />
+          B3: Canva AI hỗ trợ thiết kế và trình bày.<br />
+          B4: kiểm tra và chỉnh chửa sản phẩm hoàn chỉnh
+        </div>
+        <div class="modal-block">
+          <strong>Kết quả:</strong>
+          Việc kết hợp các công cụ AI giúp tiết kiệm thời gian và tạo ra nhiều phương án trong quá trình sáng tạo. Tuy nhiên, kết quả của AI vẫn cần được có sự kiểm tra, lựa chọn và chỉnh sửa.
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/18TbUOe3U0u2T6WcxcrXOm2QaKbTGY6--LeHZaaRBqzs/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Bài 6 -->
+  <div id="modal-bai-6" class="modal-overlay" onclick="closeOnOverlay(event, 'modal-bai-6')">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('modal-bai-6')" aria-label="Đóng">&times;</button>
+      <h3 class="modal-title">Bài 6: An toàn &amp; Liêm chính học thuật</h3>
+      <div class="modal-body">
+        <div class="modal-block">
+          <strong>Quá trình thực hiện :</strong>
+          Nhận diện rủi ro an ninh mạng, quy tắc trích dẫn khi dùng AI hỗ trợ nghiên cứu và đảm bảo tính trung thực trong học thuật. Trong kỷ nguyên số hóa hiện nay, khi tri thức trở thành tài sản quý giá nhất của nhân loại, an toàn và liêm chính học thuật không còn chỉ là những quy định hành chính khô khan mà đã trở thành nền móng đạo đức cốt lõi của mọi hệ thống giáo dục.
+        </div>
+        <div class="modal-block pink">
+          <strong>Cam kết đạo đức học thuật của Thanh Trúc</strong>
+          1. Xác thực nguồn tin: Mọi tri thức học thuật do AI cung cấp phải được đối chiếu lại với giáo trình và sách báo đã xuất bản.<br />
+          2. Trích nguồn minh bạch: Khi tham khảo các tưởng lập luận của AI, luôn bổ sung chú thích rõ ràng cuối bài báo cáo.<br />
+          3. Bảo mật thông tin: Nói không với việc đưa các thông tin chưa qua kiểm chứng lên mạng xã hội .
+        </div>
+        <a class="modal-link" href="https://docs.google.com/document/d/1VQYIFLESENFN6Dlxp9wCRdMMfKtki7ITobPrK10mxIQ/edit?usp=sharing" target="_blank" rel="noopener noreferrer">Link sản phẩm &#8599;</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+
+    function closeOnOverlay(event, id) {
+      if (event.target.id === id) {
+        closeModal(id);
+      }
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.modal-overlay.active').forEach(function (modal) {
+          modal.classList.remove('active');
+        });
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
